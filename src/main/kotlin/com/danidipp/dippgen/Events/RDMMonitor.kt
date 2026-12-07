@@ -100,7 +100,7 @@ class RDMMonitor : Listener {
             .append(locationText)
 
         Bukkit.getServer().onlinePlayers
-            .filter { it.isOp || it.hasPermission("dipp.rdmspy") }
+            .filter { it.hasPermission("dipp.rdmspy") }
             .forEach { it.sendMessage(text) }
     }
 }
