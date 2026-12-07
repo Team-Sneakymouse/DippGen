@@ -28,3 +28,8 @@ commands:
         description: Replaces spaces in argument with underscores before invoking /cmi give
         permission: dipp.commands.cmi_give
         usage: /<command> <player> <args>
+
+permissions:
+    dipp.rdmspy:
+        description: See the [DIPP] player-kill messages (not given to ops by default)
+        default: false
