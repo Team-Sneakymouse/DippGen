@@ -13,9 +13,6 @@ commands:
         description: Reloads config
         permission: dipp.commands.reload
         usage: /<command>
-    showbook:
-        description: shows book - not to be used manually
-        usage: /<command> <hashcode>
     autopickup:
         description: Toggles autopickup
         permission: dipp.commands.autopickup

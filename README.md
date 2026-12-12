@@ -1,6 +1,6 @@
 # DippGen
 
-Paper plugin for Lords of Minecraft: autopickup, book spying, join/RDM monitors and other server utilities.
+Paper plugin for Lords of Minecraft: autopickup, join/RDM monitors and other server utilities.
 
 Plots, build protection (claiming, members, deeds, homestones, `dipp.plot/nonplot/region.*` permissions), the
 `%dipp_...%` placeholders and timed block replacement were removed. Plots

@@ -10,7 +10,6 @@ import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
-import org.bukkit.inventory.meta.BookMeta
 import org.bukkit.plugin.java.JavaPlugin
 
 class Plugin : JavaPlugin() {
@@ -23,7 +22,6 @@ class Plugin : JavaPlugin() {
             .append(Component.text("] ", NamedTextColor.GRAY))
     }
 
-    var recentBooks: MutableMap<String, BookMeta> = mutableMapOf()
     var autoPickup: MutableMap<Player, ScheduledTask> = mutableMapOf()
 
     override fun onLoad() {
@@ -42,7 +40,6 @@ class Plugin : JavaPlugin() {
 
     override fun onEnable() {
         plugin = this
-        recentBooks = mutableMapOf()
         autoPickup = mutableMapOf()
 
         logger.info("Plugin is Starting!")
