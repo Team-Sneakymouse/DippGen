@@ -21,9 +21,8 @@ class InfoCommand : ICommandImpl {
         true
     }
 
-    override val tabCompleter: TabCompleter = TabCompleter { sender, _, _, _ ->
-        sender.server.offlinePlayers.mapNotNull { it.name }
-    }
+    // Bukkit's own completion: online players. Offline names would be read from every player file on the main thread.
+    override val tabCompleter: TabCompleter? = null
 
     private fun error(sender: CommandSender, message: String): Boolean {
         sender.sendMessage(Component.text(message, NamedTextColor.RED))

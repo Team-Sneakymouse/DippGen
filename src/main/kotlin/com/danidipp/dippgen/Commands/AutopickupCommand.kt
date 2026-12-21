@@ -4,7 +4,6 @@ import com.danidipp.dippgen.Plugin
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandExecutor
 import org.bukkit.command.TabCompleter
-import java.util.concurrent.TimeUnit
 
 class AutopickupCommand : ICommandImpl {
     override val name: String = "autopickup"
@@ -21,12 +20,14 @@ class AutopickupCommand : ICommandImpl {
         val seconds = args.getOrNull(1)?.toIntOrNull() ?: 10
         val player = sender.server.getPlayer(playerName) ?: return@CommandExecutor false
 
-        val task = Bukkit.getAsyncScheduler().runDelayed(Plugin.plugin, {
-            Plugin.plugin.autoPickup[player]?.cancel()
+        // On the main thread, where pickups read the map. The delay must be at least one tick.
+        val ticks = (seconds * 20L).coerceAtLeast(1L)
+        val task = Bukkit.getGlobalRegionScheduler().runDelayed(Plugin.plugin, {
             Plugin.plugin.autoPickup.remove(player)
-        }, seconds.toLong(), TimeUnit.SECONDS)
+        }, ticks)
 
-        Plugin.plugin.autoPickup[player] = task
+        // A renewed pickup replaces the earlier timer, which would otherwise end it too soon.
+        Plugin.plugin.autoPickup.put(player, task)?.cancel()
         true
     }
 
