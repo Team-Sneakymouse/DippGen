@@ -1,10 +1,5 @@
 package com.danidipp.dippgen.Events
 
-import com.sk89q.worldedit.bukkit.BukkitAdapter
-import com.sk89q.worldedit.util.Location as WgLocation
-import com.sk89q.worldguard.WorldGuard
-import com.sk89q.worldguard.bukkit.WorldGuardPlugin
-import com.sk89q.worldguard.protection.flags.Flags
 import net.kyori.adventure.text.TextComponent
 import org.bukkit.Bukkit
 import org.bukkit.Tag
@@ -15,6 +10,7 @@ import org.bukkit.event.block.SignChangeEvent
 import org.bukkit.event.player.PlayerEditBookEvent
 import org.bukkit.event.player.PlayerInteractEvent
 
+/** Writing on signs loses custom fonts, and books need permission. Who may edit a sign where is up to SneakyPlots. */
 class WritingSkill : Listener {
     @EventHandler
     fun onSignEdit(event: SignChangeEvent) {
@@ -34,18 +30,6 @@ class WritingSkill : Listener {
         for (i in side.lines().indices) {
             val line = side.line(i) as? TextComponent ?: continue
             side.line(i, line.font(null))
-        }
-
-        val player = event.player
-        val wgPlayer = WorldGuardPlugin.inst().wrapPlayer(player)
-        val canBypass = WorldGuard.getInstance().platform.sessionManager.hasBypass(wgPlayer, wgPlayer.world)
-        if (canBypass) return
-
-        val query = WorldGuard.getInstance().platform.regionContainer.createQuery()
-        val wgLocation: WgLocation = BukkitAdapter.adapt(clickedBlock.location)
-        // Plot/zone build rules for sign editing are enforced by SneakyPlots (interact on the sign).
-        if (!query.testState(wgLocation, wgPlayer, Flags.BUILD)) {
-            event.isCancelled = true
         }
     }
 

@@ -3,8 +3,6 @@ package com.danidipp.dippgen
 import com.danidipp.dippgen.Commands.InfoCommand
 import com.danidipp.dippgen.Events.BreedAnimalsFlag
 import com.sk89q.worldguard.WorldGuard
-import com.sk89q.worldguard.protection.flags.BooleanFlag
-import com.sk89q.worldguard.protection.flags.LocationFlag
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -26,15 +24,10 @@ class Plugin : JavaPlugin() {
 
     override fun onLoad() {
         logger.info("Plugin is Loading!")
-        val flagRegistry = WorldGuard.getInstance().flagRegistry
         runCatching {
-            // Plot flags from the old plot management, kept so WorldGuard preserves this data in regions.yml
-            // until SneakyPlots has imported it (/plots import worldguard). Remove after the migration.
-            flagRegistry.register(BooleanFlag("plot-unlocked"))
-            flagRegistry.register(LocationFlag("teleport-location"))
-            flagRegistry.register(BreedAnimalsFlag.breedAnimalsFlag)
+            WorldGuard.getInstance().flagRegistry.register(BreedAnimalsFlag.breedAnimalsFlag)
         }.onFailure {
-            logger.warning("Failed to register one or more WorldGuard flags: ${it.message}")
+            logger.warning("Failed to register the breed-animals WorldGuard flag: ${it.message}")
         }
     }
 
