@@ -8,7 +8,7 @@ import org.bukkit.event.Listener
 import org.bukkit.event.block.SignChangeEvent
 import org.bukkit.event.player.PlayerInteractEvent
 
-/** Writing on signs loses custom fonts, and books need permission. Who may edit a sign where is up to SneakyPlots. */
+/** Writing on signs loses custom fonts. Who may edit a sign where is up to SneakyPlots. */
 class WritingSkill : Listener {
     @EventHandler
     fun onSignEdit(event: SignChangeEvent) {
